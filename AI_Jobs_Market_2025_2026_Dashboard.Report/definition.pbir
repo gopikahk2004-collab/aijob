@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../AI_Jobs_Market_2025_2026_Dashboard.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

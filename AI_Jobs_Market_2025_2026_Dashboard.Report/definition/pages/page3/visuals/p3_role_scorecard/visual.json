@@ -1,0 +1,221 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "p3_role_scorecard",
+  "position": {
+    "x": 654,
+    "y": 482,
+    "z": 6000,
+    "height": 216,
+    "width": 598,
+    "tabOrder": -1001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "objects": {
+      "columnWidth": [],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'A table'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AI Role Benchmark Scorecard (25 Roles \u2014 Click to Cross-Filter)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "role_benchmarks"
+                    }
+                  },
+                  "Property": "job_title"
+                }
+              },
+              "queryRef": "role_benchmarks.job_title",
+              "nativeQueryRef": "job_title",
+              "displayName": "Role"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ai_jobs_fact"
+                    }
+                  },
+                  "Property": "Total Postings"
+                }
+              },
+              "queryRef": "ai_jobs_fact.Total Postings",
+              "nativeQueryRef": "Total Postings",
+              "displayName": "Postings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ai_jobs_fact"
+                    }
+                  },
+                  "Property": "Avg Salary (USD)"
+                }
+              },
+              "queryRef": "ai_jobs_fact.Avg Salary (USD)",
+              "nativeQueryRef": "Avg Salary (USD)",
+              "displayName": "Avg Salary"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "role_benchmarks"
+                    }
+                  },
+                  "Property": "demand_score"
+                }
+              },
+              "queryRef": "role_benchmarks.demand_score",
+              "nativeQueryRef": "demand_score",
+              "displayName": "Demand"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ai_jobs_fact"
+                    }
+                  },
+                  "Property": "Avg AI Premium %"
+                }
+              },
+              "queryRef": "ai_jobs_fact.Avg AI Premium %",
+              "nativeQueryRef": "Avg AI Premium %",
+              "displayName": "AI Prem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ai_jobs_fact"
+                    }
+                  },
+                  "Property": "Q1 YoY Velocity"
+                }
+              },
+              "queryRef": "ai_jobs_fact.Q1 YoY Velocity",
+              "nativeQueryRef": "Q1 YoY Velocity",
+              "displayName": "Q1 Surge"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ai_jobs_fact"
+                  }
+                },
+                "Property": "Avg Salary (USD)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    }
+  }
+}

@@ -1,0 +1,435 @@
+table ai_jobs_fact
+	lineageTag: 0d42b7cc-cdcc-4b03-868e-4175be78bd08
+
+	column 'job_id'
+		dataType: string
+		lineageTag: 8b59583c-57d6-45a7-b4d3-bf7cf5853183
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'job_title'
+		dataType: string
+		lineageTag: 23b3851c-ef77-423d-b700-dcedf3ee21f8
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'job_category'
+		dataType: string
+		lineageTag: c317bed9-8c60-4cbb-b59a-aaf56242001b
+		summarizeBy: none
+		sourceColumn: job_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'experience_level'
+		dataType: string
+		lineageTag: 3c9f1233-1e02-48a5-8322-c90e2d60592e
+		summarizeBy: none
+		sortByColumn: exp_sort
+		sourceColumn: experience_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'years_of_experience'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 27100034-1990-4c4c-9499-b9806d587777
+		summarizeBy: none
+		sourceColumn: years_of_experience
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'education_required'
+		dataType: string
+		lineageTag: ed005a45-2c05-4240-96c1-81eef80763a9
+		summarizeBy: none
+		sourceColumn: education_required
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'annual_salary_usd'
+		dataType: double
+		formatString: $#,##0
+		lineageTag: 1c5b89d2-1e68-49c5-b85e-09a58a639c9f
+		summarizeBy: average
+		sourceColumn: annual_salary_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'salary_min_usd'
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: 06c02123-9389-4594-8521-2f3dd76e2530
+		summarizeBy: none
+		sourceColumn: salary_min_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'salary_max_usd'
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: aa276f39-8c5a-4b0f-9daa-2b1e294f0936
+		summarizeBy: none
+		sourceColumn: salary_max_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'city'
+		dataType: string
+		lineageTag: 6662491a-e8f5-4ffa-bfad-1bd8edfbdd5c
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'country'
+		dataType: string
+		lineageTag: e2935311-fb04-4b3e-ac2a-70429a7fd008
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'remote_work'
+		dataType: string
+		lineageTag: 7d8ebe8b-aa3e-4aa2-98f3-979d0240becb
+		summarizeBy: none
+		sourceColumn: remote_work
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'company_size'
+		dataType: string
+		lineageTag: f6c38e4d-3f7a-4dc0-8815-0a4f56de337f
+		summarizeBy: none
+		sortByColumn: company_size_sort
+		sourceColumn: company_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'industry'
+		dataType: string
+		lineageTag: 243d7792-675d-4c84-b6ea-9f63f1f0e95c
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'required_skills'
+		dataType: string
+		lineageTag: 5f88a615-a0e9-4116-a305-0870bf5d253c
+		summarizeBy: none
+		sourceColumn: required_skills
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ai_salary_premium_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 9d65aec2-9813-41d9-a7c1-ea13aa2bfd99
+		summarizeBy: average
+		sourceColumn: ai_salary_premium_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'demand_score'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 7a9288b2-14b1-403f-9679-ae729f6d29c4
+		summarizeBy: none
+		sourceColumn: demand_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'demand_growth_yoy_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: eea1ad63-9dba-48a0-98dd-9ebff586025e
+		summarizeBy: average
+		sourceColumn: demand_growth_yoy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'benefits_score_10'
+		dataType: double
+		formatString: 0.0
+		lineageTag: f707347d-7571-4266-b126-7a257a13f88c
+		summarizeBy: average
+		sourceColumn: benefits_score_10
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'posting_year'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4d347e7f-bdae-41bf-bfc5-6e8ad497b9ef
+		summarizeBy: none
+		sourceColumn: posting_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'posting_month'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 86eb9a09-0796-4b64-a6b1-cc9c9569cc6b
+		summarizeBy: none
+		sourceColumn: posting_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_senior'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: eb37406e-45a7-43fb-ad0b-2579e24b8209
+		summarizeBy: none
+		sourceColumn: is_senior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_remote_friendly'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 32f4603d-98b7-4bcc-9fe3-96f734c4e3bb
+		summarizeBy: none
+		sourceColumn: is_remote_friendly
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_llm_role'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 01cc449a-9584-4436-9f9b-067dfe1b0293
+		summarizeBy: none
+		sourceColumn: is_llm_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'salary_tier'
+		dataType: string
+		lineageTag: 817a8d87-40fb-4e9a-89d7-92cfa22c146c
+		summarizeBy: none
+		sortByColumn: tier_sort
+		sourceColumn: salary_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'year_month'
+		dataType: string
+		lineageTag: ddce8329-634e-4dc3-83b6-0b2345219a98
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'posting_date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 88d0510b-0c0e-412e-8fdd-5df9f279e4fd
+		summarizeBy: none
+		sourceColumn: posting_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'is_q1'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: bf60682b-d95b-44b9-8049-1ba488ade52a
+		summarizeBy: none
+		sourceColumn: is_q1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'period_label'
+		dataType: string
+		lineageTag: c7e66012-6ce4-4925-a22b-574c3bfc5ad0
+		summarizeBy: none
+		sourceColumn: period_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'band_utilization'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d118c9f2-8c5f-4e60-b064-88bc2d33b02f
+		summarizeBy: average
+		sourceColumn: band_utilization
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_at_band_floor'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f8c9ac66-08c6-4419-9123-800889836398
+		summarizeBy: none
+		sourceColumn: is_at_band_floor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_above_band_max'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1100eef5-733a-44e2-a838-6105f3541420
+		summarizeBy: none
+		sourceColumn: is_above_band_max
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'band_status'
+		dataType: string
+		lineageTag: ca9e9143-df29-4ee4-b5a7-07f369bd0609
+		summarizeBy: none
+		sourceColumn: band_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'skill_count_dedup'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d21d8108-144e-4714-80a2-9fbe352e9efb
+		summarizeBy: none
+		sourceColumn: skill_count_dedup
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'has_llm_skill'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3ece35a5-5799-4305-9121-786b5d038638
+		summarizeBy: none
+		sourceColumn: has_llm_skill
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'exp_sort'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ad971c56-cbbf-4a3a-b22f-f485b02709fa
+		summarizeBy: none
+		sourceColumn: exp_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'company_size_sort'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 6bf4b715-4dd9-417c-9fa5-2ec69440619a
+		summarizeBy: none
+		sourceColumn: company_size_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'tier_sort'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: bb4016cc-18db-4009-8f5f-b13620769d23
+		summarizeBy: none
+		sourceColumn: tier_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Total AI job postings
+	measure 'Total Postings' = COUNTROWS('ai_jobs_fact')
+		formatString: #,##0
+		lineageTag: fd022959-4e6a-4ab7-951e-eeec6c03b64b
+
+	/// Median annual salary in USD
+	measure 'Median Salary (USD)' = MEDIAN('ai_jobs_fact'[annual_salary_usd])
+		formatString: $#,##0
+		lineageTag: 055a2efc-d5c8-4c89-84f5-0b385fd208bf
+
+	/// Average annual salary in USD
+	measure 'Avg Salary (USD)' = AVERAGE('ai_jobs_fact'[annual_salary_usd])
+		formatString: $#,##0
+		lineageTag: e8a2474a-0fa5-484b-a604-716f2458b398
+
+	/// Jan-Mar Q1 postings for apples-to-apples YoY comparison
+	measure 'Q1 Postings' = CALCULATE(COUNTROWS('ai_jobs_fact'), 'ai_jobs_fact'[is_q1] = 1)
+		formatString: #,##0
+		lineageTag: 88392754-8073-481d-8983-cd407b63ec5a
+
+	/// Q1 2025 postings
+	measure 'Q1 2025 Postings' = CALCULATE(COUNTROWS('ai_jobs_fact'), 'ai_jobs_fact'[posting_year] = 2025, 'ai_jobs_fact'[is_q1] = 1)
+		formatString: #,##0
+		lineageTag: f4464a0f-4a24-4937-9825-bf78256f2100
+
+	/// Q1 2026 postings
+	measure 'Q1 2026 Postings' = CALCULATE(COUNTROWS('ai_jobs_fact'), 'ai_jobs_fact'[posting_year] = 2026, 'ai_jobs_fact'[is_q1] = 1)
+		formatString: #,##0
+		lineageTag: 756bb1c0-d8b7-44bd-ab19-896c79c83cbc
+
+	/// Q1 2026 vs Q1 2025 posting velocity multiplier
+	measure 'Q1 YoY Velocity' = DIVIDE([Q1 2026 Postings], [Q1 2025 Postings], 0)
+		formatString: 0.00"x"
+		lineageTag: 378a47df-7923-4c46-987c-099eb96d8f9f
+
+	/// Share of Hybrid or Fully Remote postings
+	measure 'Remote Friendly %' = AVERAGE('ai_jobs_fact'[is_remote_friendly])
+		formatString: 0.0%
+		lineageTag: 3b06e70d-53dc-471b-b3cc-d8289e5598dd
+
+	/// Average AI salary premium percentage
+	measure 'Avg AI Premium %' = AVERAGE('ai_jobs_fact'[ai_salary_premium_pct]) / 100
+		formatString: 0.0%
+		lineageTag: 5df0095f-7589-4c9b-a2d0-d6c558806cd1
+
+	/// Share of jobs paying above role salary_max_usd
+	measure 'Above Band Max %' = AVERAGE('ai_jobs_fact'[is_above_band_max])
+		formatString: 0.0%
+		lineageTag: b1428a94-7b6b-49df-b7bc-61f262ed1740
+
+	/// Share of jobs pinned exactly at salary_min_usd
+	measure 'At Band Floor %' = AVERAGE('ai_jobs_fact'[is_at_band_floor])
+		formatString: 0.0%
+		lineageTag: 50da537c-fbbe-46a6-8156-b17602008c4a
+
+	/// Average position within posted role salary band
+	measure 'Avg Band Utilization' = AVERAGE('ai_jobs_fact'[band_utilization])
+		formatString: 0.0%
+		lineageTag: 7c97c37c-c0f4-4177-9312-adc04af29e2a
+
+	/// Average benefits score out of 10
+	measure 'Avg Benefits Score' = AVERAGE('ai_jobs_fact'[benefits_score_10])
+		formatString: 0.00
+		lineageTag: 8475c163-b7d9-491a-8bd6-21503c0d8298
+
+	/// Share of jobs with explicit LLM role flag
+	measure 'LLM Title Share %' = AVERAGE('ai_jobs_fact'[is_llm_role])
+		formatString: 0.0%
+		lineageTag: 9633d256-2682-432e-a20b-f2101c82fe79
+
+	/// Share of jobs requiring GenAI/LLM skills
+	measure 'GenAI Skill Share %' = AVERAGE('ai_jobs_fact'[has_llm_skill])
+		formatString: 0.0%
+		lineageTag: 6cea1cbf-c741-48b8-9c46-98895dec862e
+
+	/// Number of distinct AI job titles
+	measure 'Distinct Roles' = DISTINCTCOUNT('ai_jobs_fact'[job_title])
+		formatString: #,##0
+		lineageTag: 983536af-58c4-490e-b2f2-6ba3a64a5424
+
+	/// Peak role demand score
+	measure 'Max Demand Score' = MAX('ai_jobs_fact'[demand_score])
+		formatString: #,##0
+		lineageTag: bd3257fe-e5d4-40c1-a830-0a91231c7004
+
+	partition ai_jobs_fact = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/gopikahk2004-collab/aijob/main/ai_jobs_data/ai_jobs_fact.csv"),[Delimiter=",", Columns=38, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"job_id", "job_title", "job_category", "experience_level", "years_of_experience", "education_required", "annual_salary_usd", "salary_min_usd", "salary_max_usd", "city", "country", "remote_work", "company_size", "industry", "required_skills", "ai_salary_premium_pct", "demand_score", "demand_growth_yoy_pct", "benefits_score_10", "posting_year", "posting_month", "is_senior", "is_remote_friendly", "is_llm_role", "salary_tier", "year_month", "posting_date", "is_q1", "period_label", "band_utilization", "is_at_band_floor", "is_above_band_max", "band_status", "skill_count_dedup", "has_llm_skill", "exp_sort", "company_size_sort", "tier_sort"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"job_id", type text}, {"job_title", type text}, {"job_category", type text}, {"experience_level", type text}, {"years_of_experience", Int64.Type}, {"education_required", type text}, {"annual_salary_usd", type number}, {"salary_min_usd", Int64.Type}, {"salary_max_usd", Int64.Type}, {"city", type text}, {"country", type text}, {"remote_work", type text}, {"company_size", type text}, {"industry", type text}, {"required_skills", type text}, {"ai_salary_premium_pct", type number}, {"demand_score", Int64.Type}, {"demand_growth_yoy_pct", type number}, {"benefits_score_10", type number}, {"posting_year", Int64.Type}, {"posting_month", Int64.Type}, {"is_senior", Int64.Type}, {"is_remote_friendly", Int64.Type}, {"is_llm_role", Int64.Type}, {"salary_tier", type text}, {"year_month", type text}, {"posting_date", type date}, {"is_q1", Int64.Type}, {"period_label", type text}, {"band_utilization", type number}, {"is_at_band_floor", Int64.Type}, {"is_above_band_max", Int64.Type}, {"band_status", type text}, {"skill_count_dedup", Int64.Type}, {"has_llm_skill", Int64.Type}, {"exp_sort", Int64.Type}, {"company_size_sort", Int64.Type}, {"tier_sort", Int64.Type}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

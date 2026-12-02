@@ -1,0 +1,116 @@
+table monthly_velocity
+	lineageTag: 95d018e3-f881-4a24-8322-f225c0e5a37d
+
+	column 'year_month'
+		dataType: string
+		lineageTag: 2a266a04-6698-4dd5-88f3-30deb009e314
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'posting_date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a6836844-c2aa-415b-bf77-b4b563e49112
+		summarizeBy: none
+		sourceColumn: posting_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'posting_year'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 59e093b9-6ec8-4008-b9d9-68d26792aad6
+		summarizeBy: none
+		sourceColumn: posting_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'posting_month'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d18a96e4-dfc3-4751-bf8c-712469ddd540
+		summarizeBy: none
+		sourceColumn: posting_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_q1'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 96be7732-ed53-46ac-828e-113fb040d0bb
+		summarizeBy: none
+		sourceColumn: is_q1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'postings'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1649b490-2f4e-4979-8009-19057852e6c5
+		summarizeBy: sum
+		sourceColumn: postings
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'avg_salary_usd'
+		dataType: double
+		formatString: $#,##0
+		lineageTag: bfcbd099-b8be-43cf-a62d-be48fb0d71cb
+		summarizeBy: average
+		sourceColumn: avg_salary_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'median_salary_usd'
+		dataType: double
+		formatString: $#,##0
+		lineageTag: 5ad00ba4-a460-44ae-a4e3-9361c5fb240f
+		summarizeBy: average
+		sourceColumn: median_salary_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'llm_role_pct'
+		dataType: double
+		lineageTag: b62e3625-8197-4a8e-aebe-b2d77d070513
+		summarizeBy: average
+		sourceColumn: llm_role_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'remote_friendly_pct'
+		dataType: double
+		lineageTag: 8d5e5a4a-2a7c-4af9-8dda-b11e14944b90
+		summarizeBy: average
+		sourceColumn: remote_friendly_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Monthly posting volume
+	measure 'Monthly Postings' = SUM('monthly_velocity'[postings])
+		formatString: #,##0
+		lineageTag: da954b6d-14b2-4e88-83f4-efb98d257dde
+
+	partition monthly_velocity = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/gopikahk2004-collab/aijob/main/ai_jobs_data/monthly_velocity.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"year_month", "posting_date", "posting_year", "posting_month", "is_q1", "postings", "avg_salary_usd", "median_salary_usd", "llm_role_pct", "remote_friendly_pct"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"year_month", type text}, {"posting_date", type date}, {"posting_year", Int64.Type}, {"posting_month", Int64.Type}, {"is_q1", Int64.Type}, {"postings", Int64.Type}, {"avg_salary_usd", type number}, {"median_salary_usd", type number}, {"llm_role_pct", type number}, {"remote_friendly_pct", type number}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

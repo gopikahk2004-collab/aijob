@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 360,
+            "y": 360
+          },
+          "nodeIndex": "ai_jobs_fact",
+          "nodeLineageTag": "0d42b7cc-cdcc-4b03-868e-4175be78bd08",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 700,
+            "y": 360
+          },
+          "nodeIndex": "job_skills_bridge",
+          "nodeLineageTag": "fc44001d-20cd-4885-8cd7-7be39e757c33",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1020,
+            "y": 360
+          },
+          "nodeIndex": "skills_summary",
+          "nodeLineageTag": "773cbdb6-6997-449a-a62f-5e5e034beafd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 40,
+            "y": 200
+          },
+          "nodeIndex": "role_benchmarks",
+          "nodeLineageTag": "04ac8ae0-dea7-4489-b51b-c7c9dd6bf072",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 360,
+            "y": 20
+          },
+          "nodeIndex": "monthly_velocity",
+          "nodeLineageTag": "95d018e3-f881-4a24-8322-f225c0e5a37d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,142 @@
+table skills_summary
+	lineageTag: 773cbdb6-6997-449a-a62f-5e5e034beafd
+
+	column 'skill'
+		dataType: string
+		lineageTag: e0e4ddb7-c397-4480-a3a8-c8776ad09636
+		summarizeBy: none
+		sourceColumn: skill
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'skill_group'
+		dataType: string
+		lineageTag: 702cad83-3bc2-43e0-b9fa-4e0370db2731
+		summarizeBy: none
+		sourceColumn: skill_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'total_postings'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a50eb84c-08c2-4c05-ab0a-fe2525141c92
+		summarizeBy: sum
+		sourceColumn: total_postings
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'avg_salary_usd'
+		dataType: double
+		formatString: $#,##0
+		lineageTag: ba96a386-620e-40d4-88d1-b91bb02336f9
+		summarizeBy: average
+		sourceColumn: avg_salary_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'avg_yoy_growth_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6d0173c2-7afe-4d90-9c71-2ecf1101bc20
+		summarizeBy: average
+		sourceColumn: avg_yoy_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'avg_ai_premium_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: f3c8deb7-da12-4ceb-a517-3f70ac2b40e2
+		summarizeBy: average
+		sourceColumn: avg_ai_premium_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'llm_role_share_pct'
+		dataType: double
+		lineageTag: 3f8a5a54-80c6-4cf8-81eb-7291baffdf28
+		summarizeBy: average
+		sourceColumn: llm_role_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'freq_rank'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e20f08af-2ec3-4980-a4b0-aa40eaeab9ce
+		summarizeBy: none
+		sourceColumn: freq_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_top15_freq'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 97c10a3a-fb23-44ef-89e7-1fc45517a4df
+		summarizeBy: none
+		sourceColumn: is_top15_freq
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'top15_freq_flag'
+		dataType: string
+		lineageTag: 5650b512-b709-421c-beef-1b7e5e1daa39
+		summarizeBy: none
+		sourceColumn: top15_freq_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pay_rank_25plus'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 55af6faa-b2de-4256-a162-1a2ef4ffdbd3
+		summarizeBy: none
+		sourceColumn: pay_rank_25plus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_top15_pay'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 60c94a1b-5027-494b-b9f6-dc2ed38b6d32
+		summarizeBy: none
+		sourceColumn: is_top15_pay
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'top15_pay_flag'
+		dataType: string
+		lineageTag: 58db98b1-4b6e-4612-9d4e-289684797ca5
+		summarizeBy: none
+		sourceColumn: top15_pay_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Postings count in skills summary
+	measure 'Top Skill Postings' = SUM('skills_summary'[total_postings])
+		formatString: #,##0
+		lineageTag: d1e4ee0f-a048-4857-9f48-2b40c5d0ceb2
+
+	/// Average salary in skills summary
+	measure 'Top Skill Avg Salary' = AVERAGE('skills_summary'[avg_salary_usd])
+		formatString: $#,##0
+		lineageTag: 63ace1a1-9cd2-4ee7-9aad-76c99dde21a4
+
+	partition skills_summary = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/gopikahk2004-collab/aijob/main/ai_jobs_data/skills_summary.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"skill", "skill_group", "total_postings", "avg_salary_usd", "avg_yoy_growth_pct", "avg_ai_premium_pct", "llm_role_share_pct", "freq_rank", "is_top15_freq", "top15_freq_flag", "pay_rank_25plus", "is_top15_pay", "top15_pay_flag"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"skill", type text}, {"skill_group", type text}, {"total_postings", Int64.Type}, {"avg_salary_usd", type number}, {"avg_yoy_growth_pct", type number}, {"avg_ai_premium_pct", type number}, {"llm_role_share_pct", type number}, {"freq_rank", Int64.Type}, {"is_top15_freq", Int64.Type}, {"top15_freq_flag", type text}, {"pay_rank_25plus", Int64.Type}, {"is_top15_pay", Int64.Type}, {"top15_pay_flag", type text}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

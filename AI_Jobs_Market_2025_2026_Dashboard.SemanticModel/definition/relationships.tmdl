@@ -1,0 +1,16 @@
+relationship 79b33b84-454a-4630-af6d-6b93dbdae2b9
+	crossFilteringBehavior: bothDirections
+	fromColumn: job_skills_bridge.job_id
+	toColumn: ai_jobs_fact.job_id
+
+relationship e79f260c-6c87-438f-bb6e-f3c2cf94606e
+	fromColumn: job_skills_bridge.skill
+	toColumn: skills_summary.skill
+
+relationship 03d21ed3-3c25-490c-959f-8db0b60e8d89
+	fromColumn: ai_jobs_fact.job_title
+	toColumn: role_benchmarks.job_title
+
+relationship a2fd8e00-8fcf-4d43-9f7d-2e8fff2a222c
+	fromColumn: ai_jobs_fact.year_month
+	toColumn: monthly_velocity.year_month

@@ -1,0 +1,147 @@
+table job_skills_bridge
+	lineageTag: fc44001d-20cd-4885-8cd7-7be39e757c33
+
+	column 'job_id'
+		dataType: string
+		lineageTag: 17884172-8829-4585-9798-5543c8b6a2c8
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'skill'
+		dataType: string
+		lineageTag: c67d140b-47d6-4033-a9c6-3c053f035c3a
+		summarizeBy: none
+		sourceColumn: skill
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'skill_group'
+		dataType: string
+		lineageTag: 7748399b-a0fe-44d1-9c28-ba0b5fa355ae
+		summarizeBy: none
+		sourceColumn: skill_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'job_title'
+		dataType: string
+		lineageTag: 0bc5c59b-70be-4514-856c-cb0472940f90
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'job_category'
+		dataType: string
+		lineageTag: 72665906-b4d5-4776-b43b-d2ba07a526a0
+		summarizeBy: none
+		sourceColumn: job_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'experience_level'
+		dataType: string
+		lineageTag: bad7ad1c-fc47-4ff0-b19a-6e8a3c199963
+		summarizeBy: none
+		sourceColumn: experience_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'country'
+		dataType: string
+		lineageTag: 801cf226-f1d9-4ccd-ae36-aa5cecd09ba5
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'company_size'
+		dataType: string
+		lineageTag: a1379f9a-9abd-438b-857f-f5c36c751bcb
+		summarizeBy: none
+		sourceColumn: company_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'annual_salary_usd'
+		dataType: double
+		formatString: $#,##0
+		lineageTag: 9d30980f-e30a-4df0-8c1d-01503ccf3bdf
+		summarizeBy: average
+		sourceColumn: annual_salary_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'demand_growth_yoy_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 26660554-1b93-40a7-b3c6-7a55dc986e2d
+		summarizeBy: average
+		sourceColumn: demand_growth_yoy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ai_salary_premium_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: e9ab8093-f813-4b59-bf96-8417f331b914
+		summarizeBy: average
+		sourceColumn: ai_salary_premium_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'posting_year'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 07bd5736-593d-46f1-96bf-2a1b58f5309b
+		summarizeBy: none
+		sourceColumn: posting_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_llm_role'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: fa9106c7-59e2-48e9-aad9-30829e7fc3a2
+		summarizeBy: none
+		sourceColumn: is_llm_role
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Deduplicated postings requiring skill
+	measure 'Skill Postings' = DISTINCTCOUNT('job_skills_bridge'[job_id])
+		formatString: #,##0
+		lineageTag: 02e6740e-49e0-411d-a3c3-abd2a8e003e1
+
+	/// Average salary of postings requiring skill
+	measure 'Skill Avg Salary' = AVERAGE('job_skills_bridge'[annual_salary_usd])
+		formatString: $#,##0
+		lineageTag: ce32ebcf-630c-4d0a-b183-9280b1f4c631
+
+	/// Average YoY growth of postings requiring skill
+	measure 'Skill Avg YoY Growth %' = AVERAGE('job_skills_bridge'[demand_growth_yoy_pct]) / 100
+		formatString: 0.0%
+		lineageTag: ff0117d7-736f-49ac-8f58-0dbc2b6287d5
+
+	/// Distinct skills required
+	measure 'Unique Skills' = DISTINCTCOUNT('job_skills_bridge'[skill])
+		formatString: #,##0
+		lineageTag: a5daca8b-ce8e-415c-8c82-f6daa7776f09
+
+	partition job_skills_bridge = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/gopikahk2004-collab/aijob/main/ai_jobs_data/job_skills_bridge.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"job_id", "skill", "skill_group", "job_title", "job_category", "experience_level", "country", "company_size", "annual_salary_usd", "demand_growth_yoy_pct", "ai_salary_premium_pct", "posting_year", "is_llm_role"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"job_id", type text}, {"skill", type text}, {"skill_group", type text}, {"job_title", type text}, {"job_category", type text}, {"experience_level", type text}, {"country", type text}, {"company_size", type text}, {"annual_salary_usd", type number}, {"demand_growth_yoy_pct", type number}, {"ai_salary_premium_pct", type number}, {"posting_year", Int64.Type}, {"is_llm_role", Int64.Type}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

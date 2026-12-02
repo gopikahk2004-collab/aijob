@@ -1,0 +1,94 @@
+skill,skill_group,total_postings,avg_salary_usd,avg_yoy_growth_pct,avg_ai_premium_pct,llm_role_share_pct,freq_rank,is_top15_freq,top15_freq_flag,pay_rank_25plus,is_top15_pay,top15_pay_flag
+AI Literacy,Leadership & Product,55,189945.0,16.76,12.94,0.0,36,0,Other,58,0,Other
+AI Policy,Governance & Security,46,151304.0,16.39,11.8,0.0,57,0,Other,89,0,Other
+APIs,Core Data & Coding,98,221367.0,30.56,13.45,44.9,20,0,Other,15,1,Top 15
+Advanced Statistics,Core Data & Coding,46,185830.0,18.01,6.64,0.0,57,0,Other,64,0,Other
+Agile,Leadership & Product,340,197111.0,29.63,11.41,16.2,8,1,Top 15,45,0,Other
+Airflow,"MLOps, Cloud & Infra",36,176194.0,19.24,12.31,0.0,83,0,Other,68,0,Other
+Auditing,Governance & Security,54,155852.0,16.45,13.28,0.0,40,0,Other,81,0,Other
+AutoGen,GenAI & LLM Stack,44,220727.0,50.51,13.16,100.0,60,0,Other,17,0,Other
+BERT,GenAI & LLM Stack,39,221256.0,53.61,6.35,0.0,76,0,Other,16,0,Other
+Business Analysis,Leadership & Product,52,134308.0,17.18,12.72,0.0,47,0,Other,93,0,Other
+C++,Core Data & Coding,54,173444.0,17.72,14.11,0.0,40,0,Other,72,0,Other
+CI/CD,"MLOps, Cloud & Infra",35,198286.0,49.23,12.58,0.0,88,0,Other,43,0,Other
+CNNs,"ML, DL & Robotics",37,213108.0,18.64,6.89,0.0,80,0,Other,22,0,Other
+CUDA,"MLOps, Cloud & Infra",117,205590.0,17.94,8.61,0.0,16,0,Other,31,0,Other
+Causal Inference,Core Data & Coding,50,191288.0,17.36,6.39,0.0,51,0,Other,56,0,Other
+Cloud,"MLOps, Cloud & Infra",402,198644.0,30.34,11.51,16.9,3,1,Top 15,42,0,Other
+Cloud (AWS/GCP/Azure),"MLOps, Cloud & Infra",51,160706.0,54.75,12.96,0.0,49,0,Other,79,0,Other
+Communication,Leadership & Product,365,184460.0,29.04,11.01,18.6,4,1,Top 15,65,0,Other
+Computer Vision,"ML, DL & Robotics",51,169980.0,18.28,13.54,0.0,49,0,Other,76,0,Other
+Control Systems,"ML, DL & Robotics",54,174648.0,19.26,13.65,0.0,40,0,Other,69,0,Other
+Cybersecurity,Governance & Security,43,204209.0,16.75,13.49,0.0,65,0,Other,32,0,Other
+Data Analysis,Core Data & Coding,61,196525.0,17.84,12.93,0.0,31,0,Other,46,0,Other
+Data Visualization,Core Data & Coding,91,153725.0,33.02,9.69,0.0,24,0,Other,86,0,Other
+Deep Learning,"ML, DL & Robotics",91,186892.0,18.17,9.03,0.0,24,0,Other,63,0,Other
+Deployment,"MLOps, Cloud & Infra",53,209000.0,45.95,13.31,100.0,43,0,Other,23,0,Other
+Diffusion Models,GenAI & LLM Stack,55,208345.0,48.34,13.22,100.0,36,0,Other,24,0,Other
+Distributed Systems,"MLOps, Cloud & Infra",99,221442.0,33.35,12.92,0.0,19,0,Other,14,1,Top 15
+Docker,"MLOps, Cloud & Infra",93,177355.0,53.92,13.0,0.0,23,0,Other,67,0,Other
+Documentation,Governance & Security,108,151287.0,17.14,9.45,54.6,17,0,Other,90,0,Other
+ETL,"MLOps, Cloud & Infra",33,173121.0,19.1,13.02,0.0,91,0,Other,74,0,Other
+EU AI Act,Governance & Security,53,153585.0,16.74,13.76,0.0,43,0,Other,87,0,Other
+Embeddings,GenAI & LLM Stack,36,214833.0,54.43,6.08,100.0,83,0,Other,18,0,Other
+Enterprise Architecture,"MLOps, Cloud & Infra",31,240613.0,18.05,12.99,0.0,92,0,Other,5,1,Top 15
+Ethics Frameworks,Governance & Security,44,143727.0,16.72,11.61,0.0,60,0,Other,92,0,Other
+Feature Stores,"MLOps, Cloud & Infra",38,171447.0,19.46,12.76,0.0,78,0,Other,75,0,Other
+Fine-tuning,GenAI & LLM Stack,164,226628.0,39.74,10.84,67.1,13,1,Top 15,9,1,Top 15
+GPU Computing,"MLOps, Cloud & Infra",42,203929.0,16.3,6.58,0.0,68,0,Other,33,0,Other
+GenAI APIs,GenAI & LLM Stack,58,200138.0,46.64,12.98,100.0,33,0,Other,38,0,Other
+Git,"MLOps, Cloud & Infra",295,188592.0,28.63,10.57,25.1,12,1,Top 15,61,0,Other
+Hugging Face,GenAI & LLM Stack,42,214571.0,55.25,6.45,0.0,68,0,Other,19,0,Other
+Image Processing,"ML, DL & Robotics",37,203622.0,18.5,6.74,0.0,80,0,Other,34,0,Other
+Kubernetes,"MLOps, Cloud & Infra",123,196415.0,42.81,13.04,0.0,15,1,Top 15,47,0,Other
+LLM APIs,GenAI & LLM Stack,103,193874.0,33.29,6.28,100.0,18,0,Other,53,0,Other
+LLM Fine-tuning,GenAI & LLM Stack,42,242633.0,45.07,13.07,0.0,68,0,Other,3,1,Top 15
+LLM Integration,GenAI & LLM Stack,52,158308.0,52.52,12.87,0.0,47,0,Other,80,0,Other
+LLMs,GenAI & LLM Stack,125,214464.0,52.47,9.13,68.0,14,1,Top 15,20,0,Other
+LangChain,GenAI & LLM Stack,77,227987.0,50.95,9.62,100.0,29,0,Other,8,1,Top 15
+Leadership,Leadership & Product,363,199056.0,29.02,10.5,14.9,5,1,Top 15,41,0,Other
+Legal Knowledge,Governance & Security,53,155585.0,16.76,13.37,0.0,43,0,Other,83,0,Other
+Linux,"MLOps, Cloud & Infra",320,193130.0,32.13,11.1,23.8,9,1,Top 15,54,0,Other
+ML,"ML, DL & Robotics",89,213153.0,17.74,9.33,0.0,26,0,Other,21,0,Other
+ML Algorithms,"ML, DL & Robotics",43,169605.0,43.57,6.44,0.0,65,0,Other,77,0,Other
+ML Security,"ML, DL & Robotics",43,199395.0,17.71,13.06,0.0,65,0,Other,40,0,Other
+MLOps,"MLOps, Cloud & Infra",88,230352.0,50.36,13.28,0.0,27,0,Other,6,1,Top 15
+MLflow,"MLOps, Cloud & Infra",36,200417.0,53.94,12.89,0.0,83,0,Other,37,0,Other
+Mathematics,Core Data & Coding,39,196359.0,15.74,12.88,0.0,76,0,Other,48,0,Other
+Monitoring,"MLOps, Cloud & Infra",36,189278.0,53.3,13.27,0.0,83,0,Other,59,0,Other
+NLP,Leadership & Product,55,154236.0,16.16,6.67,100.0,36,0,Other,85,0,Other
+Networking,"MLOps, Cloud & Infra",42,201238.0,18.75,12.7,0.0,68,0,Other,36,0,Other
+Neural Networks,"ML, DL & Robotics",49,206531.0,17.0,6.73,0.0,53,0,Other,28,0,Other
+OpenCV,"ML, DL & Robotics",34,207588.0,18.66,6.57,0.0,89,0,Other,26,0,Other
+Planning Systems,GenAI & LLM Stack,42,225524.0,47.54,12.62,100.0,68,0,Other,11,1,Top 15
+Problem Solving,Leadership & Product,314,195992.0,29.99,11.17,19.7,10,1,Top 15,50,0,Other
+Product Strategy,Leadership & Product,57,193912.0,17.68,13.24,0.0,35,0,Other,52,0,Other
+Prompt Design,GenAI & LLM Stack,48,154708.0,16.43,6.34,100.0,56,0,Other,84,0,Other
+Prompt Engineering,GenAI & LLM Stack,55,246382.0,51.0,5.89,100.0,36,0,Other,2,1,Top 15
+Publishing,Leadership & Product,41,187122.0,18.31,12.69,0.0,74,0,Other,62,0,Other
+PyTorch,"ML, DL & Robotics",302,207335.0,31.4,11.36,0.0,11,1,Top 15,27,0,Other
+Python,Core Data & Coding,942,197500.0,34.29,10.52,27.1,1,1,Top 15,44,0,Other
+RAG,GenAI & LLM Stack,63,241190.0,51.1,6.15,100.0,30,0,Other,4,1,Top 15
+ROS,"ML, DL & Robotics",46,166717.0,17.86,13.27,0.0,57,0,Other,78,0,Other
+Red Teaming,Governance & Security,42,199476.0,17.16,12.97,0.0,68,0,Other,39,0,Other
+Research,Leadership & Product,363,191627.0,30.18,10.47,19.0,5,1,Top 15,55,0,Other
+Risk Analysis,Governance & Security,44,194295.0,16.67,12.85,0.0,60,0,Other,51,0,Other
+Risk Assessment,Governance & Security,34,144088.0,17.87,12.06,0.0,89,0,Other,91,0,Other
+Risk Management,Governance & Security,50,155820.0,16.3,13.28,0.0,51,0,Other,82,0,Other
+SQL,Core Data & Coding,422,188921.0,32.21,10.83,14.5,2,1,Top 15,60,0,Other
+Scikit-learn,Core Data & Coding,49,173306.0,46.71,6.6,0.0,53,0,Other,73,0,Other
+Search Systems,GenAI & LLM Stack,40,226225.0,56.46,6.44,100.0,75,0,Other,10,1,Top 15
+Simulation,"ML, DL & Robotics",58,178310.0,17.59,13.73,0.0,33,0,Other,66,0,Other
+Spark,"MLOps, Cloud & Infra",31,173613.0,19.29,12.5,0.0,92,0,Other,71,0,Other
+Stakeholder Mgmt,Leadership & Product,61,196311.0,17.18,12.81,0.0,31,0,Other,49,0,Other
+Statistics,Core Data & Coding,341,190970.0,32.66,10.93,18.8,7,1,Top 15,57,0,Other
+Storage,GenAI & LLM Stack,38,205842.0,19.1,12.29,0.0,78,0,Other,30,0,Other
+System Design,"MLOps, Cloud & Infra",96,248948.0,36.04,13.07,0.0,21,0,Other,1,1,Top 15
+TensorFlow,"ML, DL & Robotics",86,201907.0,33.19,9.39,0.0,28,0,Other,35,0,Other
+Testing,Leadership & Product,53,151604.0,16.33,6.4,100.0,43,0,Other,88,0,Other
+Text Processing,GenAI & LLM Stack,37,206189.0,56.24,6.54,0.0,80,0,Other,29,0,Other
+Tool Use,GenAI & LLM Stack,44,228568.0,51.36,12.99,100.0,60,0,Other,7,1,Top 15
+Transformers,GenAI & LLM Stack,44,207727.0,55.99,6.48,0.0,60,0,Other,25,0,Other
+Vector DBs,GenAI & LLM Stack,95,224832.0,52.15,6.27,100.0,22,0,Other,12,1,Top 15
+Vision-Language Models,GenAI & LLM Stack,49,224531.0,16.02,13.17,0.0,53,0,Other,13,1,Top 15
+dbt,"MLOps, Cloud & Infra",36,174194.0,18.4,12.63,0.0,83,0,Other,70,0,Other

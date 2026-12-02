@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AI_Jobs_Market_2025_2026_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "486de07b-3bd1-400f-9995-e4227a8ab19e"
+  }
+}

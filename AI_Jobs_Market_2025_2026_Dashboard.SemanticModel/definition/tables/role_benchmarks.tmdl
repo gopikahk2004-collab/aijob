@@ -1,0 +1,178 @@
+table role_benchmarks
+	lineageTag: 04ac8ae0-dea7-4489-b51b-c7c9dd6bf072
+
+	column 'job_title'
+		dataType: string
+		lineageTag: 4cc71f42-cde7-4dda-82b0-aec83c49ded3
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'job_category'
+		dataType: string
+		lineageTag: dc82c3db-04f2-4e97-9c87-d41134743172
+		summarizeBy: none
+		sourceColumn: job_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'is_llm_role'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9c6f7a41-d2f1-4b70-bffd-5c18f4a34450
+		summarizeBy: none
+		sourceColumn: is_llm_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'total_postings'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 33a52efe-af60-4348-af42-444ce06f3672
+		summarizeBy: sum
+		sourceColumn: total_postings
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'q1_2025_postings'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: da07cf09-f22e-4c8a-976b-e48604266d55
+		summarizeBy: sum
+		sourceColumn: q1_2025_postings
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'q1_2026_postings'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 46be8f92-8ae2-4ca1-afec-b58917c39dea
+		summarizeBy: sum
+		sourceColumn: q1_2026_postings
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'q1_velocity_mult'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 264521f8-94bf-43d5-961a-ab13e11af44b
+		summarizeBy: average
+		sourceColumn: q1_velocity_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'avg_salary_usd'
+		dataType: double
+		formatString: $#,##0
+		lineageTag: ac3b99ce-f583-40e7-a31c-48fc4d4f8279
+		summarizeBy: average
+		sourceColumn: avg_salary_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'median_salary_usd'
+		dataType: double
+		formatString: $#,##0
+		lineageTag: b64ce32a-fde4-46ec-85d3-1521bf68214b
+		summarizeBy: average
+		sourceColumn: median_salary_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'salary_min_usd'
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: fe2bb66c-7a00-4e12-95df-600c5d788260
+		summarizeBy: none
+		sourceColumn: salary_min_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'salary_max_usd'
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: a3b82d07-688f-4eec-8807-f3dc87935d9f
+		summarizeBy: none
+		sourceColumn: salary_max_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'demand_score'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8ebb56e1-bff4-4aea-abd2-5ce290b3f89a
+		summarizeBy: none
+		sourceColumn: demand_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'avg_yoy_growth_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 87e4e698-a739-445f-b564-7650cd53802f
+		summarizeBy: average
+		sourceColumn: avg_yoy_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'avg_ai_premium_pct'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 9f02cfa9-0123-4da6-862d-e059ff765bce
+		summarizeBy: average
+		sourceColumn: avg_ai_premium_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'growth_tier'
+		dataType: string
+		lineageTag: 1fb0d367-89f8-4bc9-9dad-56ed72416a78
+		summarizeBy: none
+		sourceColumn: growth_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'premium_tier'
+		dataType: string
+		lineageTag: 34de5f67-8be9-49e7-8b17-eeb9554754b7
+		summarizeBy: none
+		sourceColumn: premium_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pct_above_band_max'
+		dataType: double
+		lineageTag: c897c118-afc8-4a78-a0b2-c487adec9ffe
+		summarizeBy: average
+		sourceColumn: pct_above_band_max
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'pct_at_band_floor'
+		dataType: double
+		lineageTag: 2b1cc5d5-723f-47f7-b2a3-7d9a8ded54f9
+		summarizeBy: average
+		sourceColumn: pct_at_band_floor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition role_benchmarks = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/gopikahk2004-collab/aijob/main/ai_jobs_data/role_benchmarks.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","NA",null,Replacer.ReplaceValue,{"job_title", "job_category", "is_llm_role", "total_postings", "q1_2025_postings", "q1_2026_postings", "q1_velocity_mult", "avg_salary_usd", "median_salary_usd", "salary_min_usd", "salary_max_usd", "demand_score", "avg_yoy_growth_pct", "avg_ai_premium_pct", "growth_tier", "premium_tier", "pct_above_band_max", "pct_at_band_floor"}),
+					#"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{  {"job_title", type text}, {"job_category", type text}, {"is_llm_role", Int64.Type}, {"total_postings", Int64.Type}, {"q1_2025_postings", Int64.Type}, {"q1_2026_postings", Int64.Type}, {"q1_velocity_mult", type number}, {"avg_salary_usd", type number}, {"median_salary_usd", type number}, {"salary_min_usd", Int64.Type}, {"salary_max_usd", Int64.Type}, {"demand_score", Int64.Type}, {"avg_yoy_growth_pct", type number}, {"avg_ai_premium_pct", type number}, {"growth_tier", type text}, {"premium_tier", type text}, {"pct_above_band_max", type number}, {"pct_at_band_floor", type number}   })
+				in
+					#"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
